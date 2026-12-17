@@ -1,0 +1,74 @@
+{
+  "timestamp": "2026-12-17T18:14:35.650838",
+  "config": {
+    "experiment_name": "ReproBench_BreastCancer_Baseline",
+    "dataset": "breast_cancer",
+    "random_seed": 42,
+    "cv_folds": 5,
+    "results_dir": "results",
+    "use_mlflow": true,
+    "models": {
+      "LogisticRegression": {
+        "class": "LogisticRegression",
+        "params": {
+          "C": 1.0,
+          "max_iter": 1000,
+          "random_state": 42
+        }
+      },
+      "RandomForest": {
+        "class": "RandomForestClassifier",
+        "params": {
+          "n_estimators": 200,
+          "max_depth": 8,
+          "random_state": 42
+        }
+      },
+      "GradientBoosting": {
+        "class": "GradientBoostingClassifier",
+        "params": {
+          "n_estimators": 150,
+          "learning_rate": 0.05,
+          "max_depth": 4,
+          "random_state": 42
+        }
+      }
+    }
+  },
+  "best_model": "LogisticRegression",
+  "summary": [
+    {
+      "Model": "LogisticRegression",
+      "Accuracy_Mean": 0.9736686849868033,
+      "Accuracy_Std": 0.016627222216787987,
+      "F1_Macro_Mean": 0.9713874165427612,
+      "F1_Macro_Std": 0.018347623060068045,
+      "ROC_AUC_Mean": 0.9953143278274297,
+      "ROC_AUC_Std": 0.005345297368904418,
+      "Train_Time_Sec": 0.01802165999997669,
+      "Infer_Latency_ms": 0.02054520260781282
+    },
+    {
+      "Model": "RandomForest",
+      "Accuracy_Mean": 0.9543238627542306,
+      "Accuracy_Std": 0.010166395463998739,
+      "F1_Macro_Mean": 0.9509490031645764,
+      "F1_Macro_Std": 0.011148638628899574,
+      "ROC_AUC_Mean": 0.9893157935554757,
+      "ROC_AUC_Std": 0.008344749440268329,
+      "Train_Time_Sec": 0.38859793999999964,
+      "Infer_Latency_ms": 0.1712799968926299
+    },
+    {
+      "Model": "GradientBoosting",
+      "Accuracy_Mean": 0.9490296537804689,
+      "Accuracy_Std": 0.011652804322415427,
+      "F1_Macro_Mean": 0.9450826858178445,
+      "F1_Macro_Std": 0.012648835556449576,
+      "ROC_AUC_Mean": 0.9897643830251102,
+      "ROC_AUC_Std": 0.005641506529579224,
+      "Train_Time_Sec": 0.6007262800003446,
+      "Infer_Latency_ms": 0.02043392640872977
+    }
+  ]
+}
